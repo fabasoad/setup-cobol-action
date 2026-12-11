@@ -7,7 +7,7 @@
 ![linting](https://github.com/fabasoad/setup-cobol-action/actions/workflows/linting.yml/badge.svg)
 
 This action sets up a [GnuCOBOL](https://en.wikipedia.org/wiki/COBOL) programming
-language.
+language on Linux. Windows and macOS are not supported.
 
 ## Supported OS
 

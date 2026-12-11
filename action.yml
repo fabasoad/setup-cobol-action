@@ -1,7 +1,7 @@
 ---
 name: Setup COBOL
 author: Yevhen Fabizhevskyi
-description: This action sets up GnuCOBOL.
+description: This action sets up GnuCOBOL on Linux.
 branding:
   icon: terminal
   color: gray-dark
@@ -12,10 +12,10 @@ inputs:
     default: "latest"
   force:
     description: |
-      If "true" it installs cobc even if it is already installed on a runner.
-      Otherwise, skips installation.
-    default: "false"
+      If "false" skips installation if cobc is already installed. If "true"
+      installs cobc in any case. Defaults to "false".
     required: false
+    default: "false"
 outputs:
   installed:
     description: Whether cobc was installed or not.
@@ -26,15 +26,16 @@ runs:
     - name: Fail
       if: ${{ runner.os != 'Linux' }}
       run: |
-        echo "::error title=OS is not supported::${RUNNER_OS} ${RUNNER_ARCH} is not supported"
+        echo "::error title=OS is not supported::${RUNNER_OS} ${RUNNER_ARCH} is not supported. This action supports Linux only."
         exit 1
       shell: sh
 
     - name: Validate inputs
       id: validate-inputs
       env:
+        INPUT_VERSION: "${{ inputs.version }}"
         INPUT_FORCE: "${{ inputs.force }}"
-      run: ./validate-inputs.sh "${INPUT_FORCE}"
+      run: ./validate-inputs.sh "${INPUT_VERSION}" "${INPUT_FORCE}"
       shell: sh
       working-directory: ${{ github.action_path }}/src
 
