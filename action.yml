@@ -7,9 +7,9 @@ branding:
   color: gray-dark
 inputs:
   version:
-    description: "GnuCOBOL version."
+    description: GnuCOBOL version. Defaults to the latest version.
     required: false
-    default: "3.2"
+    default: "latest"
   force:
     description: |
       If "true" it installs cobc even if it is already installed on a runner.
