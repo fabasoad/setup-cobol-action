@@ -22,9 +22,22 @@ check_enum() {
   esac
 }
 
-main() {
-  input_force="${1}"
+# Validates "version" parameter to be "latest" or a GnuCOBOL version in
+# X.Y or X.Y.Z format (e.g. "3.2", "3.1.2").
+check_version() {
+  if ! echo "${1}" | grep -Eq '^(latest|[0-9]+\.[0-9]+(\.[0-9]+)?)$'; then
+    msg="\"version\" parameter is invalid. Possible values: latest or a version"
+    msg="${msg} in X.Y or X.Y.Z format (e.g. \"3.2\")."
+    echo "::error title=Invalid parameter::${msg}"
+    exit 1
+  fi
+}
 
+main() {
+  input_version="${1}"
+  input_force="${2}"
+
+  check_version "${input_version}"
   check_enum "force" "${input_force}" "true,false"
 }
 

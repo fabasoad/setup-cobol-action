@@ -39,6 +39,23 @@ language.
 | installed | Whether cobc was installed or not | `true`  |
 <!-- prettier-ignore-end -->
 
+## setup-\* contract
+
+This action follows the common contract shared by the `fabasoad/setup-*`
+actions, so they can be swapped predictably:
+
+- `version` input defaults to `"latest"`; pinning a specific version is
+  optional.
+- `force` input defaults to `"false"`: installation is skipped if the tool
+  is already installed, and `"true"` installs it in any case.
+- Inputs are validated up front, before any installation step runs.
+- `installed` output is `"true"` only if this action installed the tool,
+  and `"false"` if installation was skipped.
+
+One deliberate exception: there is no `github-token` input. Sibling actions
+use it for GitHub release lookups, but GnuCOBOL is not released on GitHub,
+so a token would never be used here.
+
 ## Example usage
 
 ### Workflow configuration
