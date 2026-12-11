@@ -7,9 +7,9 @@ branding:
   color: gray-dark
 inputs:
   version:
-    description: "GnuCOBOL version."
+    description: GnuCOBOL version. Defaults to the latest version.
     required: false
-    default: "3.2"
+    default: "latest"
   force:
     description: |
       If "false" skips installation if cobc is already installed. If "true"

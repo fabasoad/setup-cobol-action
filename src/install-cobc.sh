@@ -7,10 +7,30 @@ LIB_DIR_PATH="${SRC_DIR_PATH}/lib"
 
 . "${LIB_DIR_PATH}/logging.sh"
 
+# Resolves the latest stable GnuCOBOL version from the GNU release directory
+# listing. GnuCOBOL is not released on GitHub, so no GitHub token is needed.
+resolve_latest_version() {
+  curl -fsSL "https://ftp.gnu.org/gnu/gnucobol/" |
+    grep -oE 'gnucobol-[0-9]+(\.[0-9]+)+\.tar\.gz' |
+    sed -E 's/^gnucobol-//; s/\.tar\.gz$//' |
+    sort -Vu |
+    tail -n 1
+}
+
 main() {
   input_version="${1}"
   bin_path="${2}"
-  minor_version="$(echo "${input_version}" | cut -b1- | cut -b-3)"
+
+  if [ "${input_version}" = "latest" ]; then
+    input_version="$(resolve_latest_version)"
+    if [ -z "${input_version}" ]; then
+      echo "::error title=Failed to resolve version::Could not resolve the latest GnuCOBOL version."
+      exit 1
+    fi
+    log_info "Resolved latest GnuCOBOL version: ${input_version}"
+  fi
+
+  minor_version="$(echo "${input_version}" | cut -d '.' -f 1,2)"
 
   sudo apt-get update
   if [ "${minor_version}" = "4.0" ]; then
