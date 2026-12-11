@@ -1,7 +1,7 @@
 ---
 name: Setup COBOL
 author: Yevhen Fabizhevskyi
-description: This action sets up GnuCOBOL.
+description: This action sets up GnuCOBOL on Linux.
 branding:
   icon: terminal
   color: gray-dark
@@ -26,7 +26,7 @@ runs:
     - name: Fail
       if: ${{ runner.os != 'Linux' }}
       run: |
-        echo "::error title=OS is not supported::${RUNNER_OS} ${RUNNER_ARCH} is not supported"
+        echo "::error title=OS is not supported::${RUNNER_OS} ${RUNNER_ARCH} is not supported. This action supports Linux only."
         exit 1
       shell: sh
 
